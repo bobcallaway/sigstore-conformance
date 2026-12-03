@@ -5,7 +5,6 @@ import shutil
 import subprocess
 import tempfile
 from collections.abc import Callable
-from datetime import timedelta
 from fnmatch import fnmatch
 from pathlib import Path
 from typing import TypeVar

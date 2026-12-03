@@ -85,6 +85,8 @@ See [action.yml](action.yml) for full list of inputs.
 Depending on a client's optional feature support, the following test patterns can be added to the `xfail` config
 - `test_verify*intoto*`: Older, deprecated intoto types that can be ignored for new clients.
 - `test_verify*managed-key-happy-path]`, `test_verify*managed-key-and-trusted-root]`: Tests that require clients to support managed keys
+- `test_verify*-keyless-p384*]`, `test_verify*-keyless-p521*]`, `test_verify*-keyless-rsa-2048*]`:
+  Tests that require clients to verify keyless bundles signed with optional key algorithms.
 
 ## Identity token for signing tests
 

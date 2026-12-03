@@ -1,0 +1,4 @@
+Valid keyless DSSE bundle signed with ECDSA P-384 and SHA-384.
+
+The embedded in-toto statement names the shared `a.txt` fixture as its subject.
+Generated against the Sigstore staging instance with sigstore-go.

@@ -73,6 +73,7 @@ class BundleMaterials(VerificationMaterials):
     key: Path
     identity: str
     issuer: str
+    digest_algorithm: str
 
     @classmethod
     def from_dir(cls, path: Path) -> BundleMaterials:
@@ -82,6 +83,14 @@ class BundleMaterials(VerificationMaterials):
         """
         mats = cls()
         mats.bundle = path / "bundle.sigstore.json"
+
+        digest_algorithm_path = path / "digest-algorithm"
+        if digest_algorithm_path.exists():
+            mats.digest_algorithm = digest_algorithm_path.read_text().strip()
+        else:
+            mats.digest_algorithm = "sha256"
+        if mats.digest_algorithm not in {"sha256", "sha384", "sha512"}:
+            raise ValueError(f"unsupported fixture digest algorithm: {mats.digest_algorithm}")
 
         # use custom trust root if one is provided
         trusted_root_path = path / "trusted_root.json"
@@ -119,6 +128,7 @@ class BundleMaterials(VerificationMaterials):
         mats = cls()
         mats.bundle = input.parent / f"{input.name}.sigstore.json"
         mats.artifact = input
+        mats.digest_algorithm = "sha256"
 
         return mats
 
@@ -315,7 +325,8 @@ class SigstoreClient:
 
         if digest:
             artifact = materials.artifact.read_bytes()
-            digest_str = f"sha256:{hashlib.sha256(artifact).hexdigest()}"
+            artifact_digest = hashlib.new(materials.digest_algorithm, artifact).hexdigest()
+            digest_str = f"{materials.digest_algorithm}:{artifact_digest}"
             args.append(digest_str)
         else:
             args.append(str(materials.artifact))

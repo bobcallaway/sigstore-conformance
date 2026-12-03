@@ -1,0 +1,4 @@
+Valid keyless message-signature bundle signed with RSA-2048 PKCS#1 v1.5 and SHA-256.
+
+Generated against the Sigstore staging instance with sigstore-go. The bundle
+contains a Fulcio signing certificate, a Rekor entry, and an RFC 3161 timestamp.

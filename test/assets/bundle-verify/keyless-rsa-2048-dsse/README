@@ -1,0 +1,4 @@
+Valid keyless DSSE bundle signed with RSA-2048 PKCS#1 v1.5 and SHA-256.
+
+The embedded in-toto statement names the shared `a.txt` fixture as its subject.
+Generated against the Sigstore staging instance with sigstore-go.

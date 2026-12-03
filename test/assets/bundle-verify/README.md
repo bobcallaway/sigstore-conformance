@@ -13,3 +13,5 @@ Each subdirectory is used to parametrize test_verify():
   * `key.pub`: The PEM-encoded public key used for verification. When this file is present, verification will be attempted with the key instead of OIDC
   * `trusted_root.json`: a custom trusted root (if one is not provided,
     the Sigstore public good production instance is used)
+  * `digest-algorithm`: digest algorithm to use for digest-input verification. Supported
+    values are `sha256` (the default), `sha384`, and `sha512`
